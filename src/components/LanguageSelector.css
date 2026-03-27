@@ -1,0 +1,99 @@
+.language-selector {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  background: var(--bg-secondary);
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  z-index: 999;
+  border: 1px solid var(--border-color);
+  transition: all 0.3s ease;
+}
+
+body[data-theme="dark"] .language-selector {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+  border: 1px solid rgba(102, 126, 234, 0.3);
+}
+
+body[data-theme="light"] .language-selector {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+  border: 1px solid rgba(102, 126, 234, 0.2);
+}
+
+.language-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  opacity: 0.8;
+}
+
+.language-label svg {
+  font-size: 16px;
+  color: #667eea;
+}
+
+.language-options {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.lang-btn {
+  padding: 8px 14px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: rgba(79, 224, 234, 0.1);
+  color: var(--text-primary);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.lang-btn:hover {
+  background: rgba(79, 224, 234, 0.2);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(79, 224, 234, 0.2);
+}
+
+.lang-btn.active {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-color: #667eea;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+  transform: scale(1.05);
+}
+
+.lang-btn.active:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+}
+
+.lang-btn:active {
+  transform: scale(0.95);
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+  .language-selector {
+    top: auto;
+    bottom: 20px;
+    right: 20px;
+    left: auto;
+  }
+
+  .language-options {
+    flex-direction: row;
+  }
+
+  .lang-btn {
+    padding: 6px 12px;
+    font-size: 11px;
+  }
+}

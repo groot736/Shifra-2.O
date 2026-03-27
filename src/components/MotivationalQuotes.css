@@ -1,0 +1,318 @@
+.quotes-toggle-btn {
+  position: fixed;
+  bottom: 90px;
+  right: 20px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+  transition: all 0.3s ease;
+  animation: float-btn 3s ease-in-out infinite;
+  z-index: 520;
+}
+
+.quotes-toggle-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(245, 158, 11, 0.6);
+}
+
+.quotes-toggle-btn:active {
+  transform: scale(0.95);
+}
+
+.quotes-panel {
+  position: fixed;
+  bottom: 160px;
+  right: 20px;
+  width: 360px;
+  max-height: 600px;
+  background: var(--bg-secondary);
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border-color);
+  overflow-y: auto;
+  z-index: 520;
+  animation: slideUp 0.3s ease-out;
+}
+
+body[data-theme="dark"] .quotes-panel {
+  background: linear-gradient(135deg, rgba(26, 31, 58, 0.98) 0%, rgba(40, 45, 80, 0.98) 100%);
+  border: 1px solid rgba(102, 126, 234, 0.2);
+}
+
+body[data-theme="light"] .quotes-panel {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(245, 247, 250, 0.98) 100%);
+  border: 1px solid rgba(102, 126, 234, 0.2);
+}
+
+.quotes-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  background: var(--bg-secondary);
+  z-index: 2;
+}
+
+.quotes-header h3 {
+  margin: 0;
+  font-size: 16px;
+  color: var(--text-primary);
+}
+
+.quotes-content {
+  padding: 20px;
+}
+
+.quote-display {
+  text-align: center;
+  margin-bottom: 20px;
+  padding: 16px;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(217, 119, 6, 0.1) 100%);
+  border-radius: 12px;
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  animation: fadeIn 0.4s ease-out;
+}
+
+.quote-icon {
+  font-size: 36px;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.quote-text {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  margin: 12px 0;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.quote-author {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin: 12px 0 0 0;
+  opacity: 0.8;
+}
+
+.quote-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.action-btn {
+  padding: 10px;
+  border: 1px solid rgba(102, 126, 234, 0.2);
+  border-radius: 8px;
+  background: rgba(102, 126, 234, 0.1);
+  color: var(--text-primary);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.action-btn:hover {
+  background: rgba(102, 126, 234, 0.2);
+  border-color: rgba(102, 126, 234, 0.4);
+  transform: translateY(-2px);
+}
+
+.action-btn.favorite.active {
+  background: linear-gradient(135deg, rgb(244, 63, 94) 0%, rgb(220, 38, 38) 100%);
+  color: white;
+  border-color: rgb(220, 38, 38);
+}
+
+.btn-next {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  transition: all 0.2s ease;
+  margin-bottom: 16px;
+}
+
+.btn-next:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+}
+
+.btn-next:active {
+  transform: scale(0.95);
+}
+
+.no-quote {
+  text-align: center;
+  padding: 30px 20px;
+  color: var(--text-secondary);
+}
+
+.btn-start {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 12px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-start:hover {
+  transform: scale(1.05);
+}
+
+.favorites-section {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-color);
+}
+
+.favorites-section h4 {
+  margin: 0 0 12px 0;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.favorites-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.fav-item {
+  background: rgba(244, 63, 94, 0.1);
+  border-left: 3px solid rgb(244, 63, 94);
+  padding: 10px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.fav-item:hover {
+  background: rgba(244, 63, 94, 0.15);
+}
+
+.fav-text {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text-primary);
+  margin: 0 0 4px 0;
+  font-weight: 500;
+}
+
+.fav-author {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin: 0 0 6px 0;
+  opacity: 0.8;
+}
+
+.remove-fav {
+  font-size: 10px;
+  padding: 4px 8px;
+  background: rgba(255, 80, 80, 0.2);
+  color: rgb(244, 63, 94);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.remove-fav:hover {
+  background: rgba(255, 80, 80, 0.3);
+}
+
+/* Close button */
+.close-btn {
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  cursor: pointer;
+  font-size: 18px;
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+}
+
+.close-btn:hover {
+  opacity: 1;
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+  .quotes-panel {
+    width: calc(100% - 40px);
+    max-width: none;
+    bottom: 120px;
+    right: 20px;
+    max-height: 70vh;
+  }
+
+  .quote-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .quotes-toggle-btn {
+    width: 50px;
+    height: 50px;
+    font-size: 18px;
+    bottom: 50px;
+    right: 15px;
+  }
+}
+
+@keyframes float-btn {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

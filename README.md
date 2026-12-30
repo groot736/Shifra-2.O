@@ -1,144 +1,39 @@
-# 🚀 Shifra Voice Assistant
+# Shifra · Voice assistant
 
-<p align="center">
-    <b>AI-powered voice assistant built with modern web technologies</b><br/>
-    Fast ⚡ Intelligent 🧠 Beautiful UI 🎨
-</p>
+A React assistant that accepts spoken commands, displays responses and reads replies aloud. Users can choose a language and voice, revisit conversations and change their display preferences.
 
----
+[Frontend preview](https://3shifra2o.vercel.app) · [Command list](src/components/CommandList.jsx) · [Voice controls](src/components/VoiceSelector.jsx) · [Setup guide](SETUP_GUIDE.md)
 
-## 🌐 Live Demo
+![Shifra voice assistant interface](assets/Demo.png)
 
-👉 **[Click here to use the app](https://3shifra2o.vercel.app)**
+## From microphone to reply
 
----
+- **Input.** [The app context](src/context/UserContext.jsx) uses the browser’s speech recognition interface. Choose a browser with `SpeechRecognition` or `webkitSpeechRecognition` support and grant microphone permission when testing voice input.
+- **Response.** [The Gemini client](src/gemini.js) handles prompts and response errors. AI requests depend on an internet connection and a configured provider.
+- **Playback.** Browser speech synthesis reads replies. Available voices vary across devices.
+- **Preferences.** Theme, language, voice and conversation history are stored in the browser’s local storage. Clear history before leaving a shared computer.
 
-## 🖼 Preview
+## Run locally
 
-<p align="center">
-    <img src="assets/Demo.png" alt="Shifra Voice Assistant Preview" width="800"/>
-</p>
+Use Node.js with npm. Start with a local development checkout.
 
----
-
-## 🔐 Prerequisites
-
-* GitHub Account
-* Vercel Account
-* Google API Key
-
-```bash
-VITE_GOOGLE_API_KEY=YOUR_API_KEY_HERE
+```sh
+git clone https://github.com/groot736/Shifra-2.O.git
+cd Shifra-2.O
+npm ci
+npm run dev
 ```
 
----
+Open the localhost address printed by Vite. Check the language selector, microphone controls and history sidebar. The AI response path requires `VITE_GOOGLE_API_KEY` in a local `.env.local` file. Restart Vite after changing the configuration.
 
-## ⚡ Quick Deployment (5-10 Minutes)
+**Deployment boundary** — The current integration runs in the browser. A value assigned to a `VITE_` variable is visible to the client. Keep private provider credentials on a backend before deploying AI requests publicly. Avoid sensitive prompts during testing.
 
-### 🧩 Step 1: Create GitHub Repository
+## Development checks
 
-1. Go to https://github.com
-2. Click **"+" → New repository**
-3. Name:
+- `npm run lint` checks the source with ESLint.
+- `npm run build` creates the frontend bundle.
+- `npm run preview` serves the local build.
 
-     ```
-     shifra-voice-assistant
-     ```
-4. Click **Create repository**
-5. Copy the HTTPS URL
+For a manual check, change the voice and theme, reload, and verify that both selections persist. Try cancelling speech while a response is playing.
 
----
-
-### 📤 Step 2: Push Code
-
-```bash
-cd "~/react project/3.shifra2.o"
-
-git remote add origin https://github.com/YOUR_USERNAME/shifra-voice-assistant.git
-git branch -M main
-git push -u origin main
-```
-
----
-
-### 🌐 Step 3: Deploy on Vercel
-
-1. Go to https://vercel.com
-2. Click **New Project**
-3. Import Git Repository
-4. Paste your repo URL
-5. Click **Deploy**
-6. Wait 2-3 minutes ⏳
-7. Click **Visit**
-
----
-
-### 🔑 Step 4: Add Environment Variable
-
-Go to:
-
-**Settings → Environment Variables**
-
-Add:
-
-```bash
-Name: VITE_GOOGLE_API_KEY
-Value: YOUR_API_KEY_HERE
-```
-
-Then:
-
-* Go to **Deployments**
-* Click **Redeploy**
-
----
-
-## 🎉 Your App is Live!
-
-Your project will be available at:
-
-```
-https://3shifra2o.vercel.app
-```
-
----
-
-## 📚 More Help
-
-Check:
-
-```
-DEPLOYMENT_GUIDE.md
-```
-
-For:
-
-* Troubleshooting 🛠
-* Custom Domains 🌍
-* Updates 🔄
-
----
-
-## 👨‍💻 Author
-
-**Subhadeep Mondal**
-🚀 Passionate Full-Stack Developer | Building Real-World AI Projects
-💡 Focused on creating scalable, intelligent & impactful applications
-🔥 Always exploring new technologies & pushing limits
-
----
-
-## ⏱ Summary
-
-| Feature       | Info                 |
-| ------------- | -------------------- |
-| Time Required | 5-10 Minutes         |
-| Cost          | Free ✅               |
-| Difficulty    | Beginner Friendly 🚀 |
-
----
-
-## 🚀 Final Step
-
-**Deploy now and share your AI Voice Assistant with the world 🌍🔥**
-
+[Subhadeep Mondal](https://github.com/groot736)

@@ -46,14 +46,14 @@ function App() {
       
       {/* Main Content */}
       <img src={va} alt="" id="shifra"/>
-      <span>I'm Shifra, Your Advanced Virtual Assistant</span>
+      <span>How can I help?</span>
    {!speaking? 
     <button onClick={()=>{
       setPrompt("listening...")
       setSpeaking(true)
       setResponse(false)
-     recognition.start()
-    }} className='start-btn'>Click here <CiMicrophoneOn /></button>
+     try { recognition.start() } catch { setSpeaking(false) }
+    }} className='start-btn' disabled={!recognition.supported}>Start listening <CiMicrophoneOn /></button>
    :
    <div className='response'>
     {!response?
@@ -65,6 +65,7 @@ function App() {
     </div>
  
    }
+      <a href="/studio/index.html" className="text-mode">Use text commands and notes ↗</a>
     </div>
   )
 }

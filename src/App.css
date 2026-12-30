@@ -246,3 +246,15 @@ body[data-theme="light"] #aigif {
 .stop-btn:active{
   transform: scale(0.95);
 }
+
+
+body[data-theme=dark] .main{background:radial-gradient(ellipse at 50% 26%,#482f74,#151525 49%,#0e0c17)}
+.main #shifra{width:min(45vw,260px);height:auto;max-height:32vh;object-fit:contain;filter:drop-shadow(0 8px 32px #a677ff4d)}
+.main>span{letter-spacing:-.05em;font-size:clamp(28px,5vw,54px);font-weight:600}
+.main .start-btn{background:#d1bdff;color:#211335;border:none;border-radius:999px;box-shadow:0 10px 40px #7046bc45;font-size:17px}
+.main .text-mode{color:inherit;font:500 15px system-ui;text-decoration:underline;text-underline-offset:5px;padding:8px;z-index:2}
+.main .start-btn:disabled{display:none}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+}

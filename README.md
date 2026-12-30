@@ -1,5 +1,9 @@
 # Shifra · Voice assistant
 
+**[Open the interactive demo ↗](https://groot736.github.io/groot736/shifra/)**
+
+Try spoken and typed commands for notes, arithmetic, time and date without an API key.
+
 A React assistant that accepts spoken commands, displays responses and reads replies aloud. Users can choose a language and voice, revisit conversations and change their display preferences.
 
 [Frontend preview](https://3shifra2o.vercel.app) · [Command list](src/components/CommandList.jsx) · [Voice controls](src/components/VoiceSelector.jsx) · [Setup guide](SETUP_GUIDE.md)

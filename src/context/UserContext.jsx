@@ -179,7 +179,9 @@ async function aiResponse(prompt){
   }
 }
 let speechRecognition=window.SpeechRecognition || window.webkitSpeechRecognition
-let recognition=new speechRecognition()
+let recognition=speechRecognition ? new speechRecognition() : {start(){},stop(){}}
+recognition.supported=Boolean(speechRecognition)
+recognition.onerror=()=>{setSpeaking(false);setPrompt("Try text commands instead.")}
 recognition.lang = language === 'en' ? 'en-US' : 'hi-IN'
 recognition.onresult=(e)=>{
     let currentIndex=e.resultIndex 
@@ -205,7 +207,7 @@ setSpeaking(false)
         setTimeout(()=>{
 setSpeaking(false)
 },5000)
-    } if(command.includes("open") && command.includes("hotstar")){
+    }else if(command.includes("open") && command.includes("hotstar")){
         window.open("https://www.hotstar.com/in/home","_blank")
         speak("opening Hotstar")
         setResponse(true)
@@ -222,9 +224,8 @@ setSpeaking(false)
         setTimeout(()=>{
 setSpeaking(false)
 },5000)
-}else if(command.includes("time")){
-    let time=new Date().toLocaleString(undefined,
-        {hour:"numeric",minute:"numeric"})
+}else if(command.includes("date")){
+    const date=new Date().toLocaleDateString()
         speak(date)
         setResponse(true)
         setPrompt(date)

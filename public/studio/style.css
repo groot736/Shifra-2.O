@@ -1,0 +1,56 @@
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:16px/1.52 system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+main,header,footer{width:min(1140px,92%);margin:auto}
+header,footer,.row,.brand,.controls{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{padding:24px 0;border-bottom:1px solid var(--edge)}
+.brand{font-size:22px;font-weight:750;letter-spacing:-1px;gap:10px}
+.brand svg{width:36px;height:36px;stroke:var(--on);background:var(--accent);border-radius:11px;padding:7px}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(40px,5vw,72px);line-height:1.03;letter-spacing:-.06em;font-weight:620}
+h2{font-size:24px;line-height:1.2;letter-spacing:-.035em}
+p,.dim,footer{color:var(--muted)}
+main{padding:36px 0}
+footer{border-top:1px solid var(--edge);padding:22px 0 34px;font-size:13px}
+button,input,select{font:inherit;color:inherit;min-width:0}
+button,select,input:not([type=range]){background:var(--card);padding:12px 17px;border-radius:12px;border:1px solid var(--edge);font-size:15px}
+button,select,.pick{cursor:pointer}
+button{font-weight:600;transition:transform .2s,background-color .2s,border-color .2s}
+button:hover:enabled{border-color:var(--accent);transform:translateY(-2px)}
+button:active:enabled{transform:scale(.98)}
+button:disabled{opacity:.52;cursor:default}
+button.hot,.pick,button[aria-pressed=true]{color:var(--on);background:var(--accent);border-color:var(--accent)}
+input[type=range]{accent-color:var(--accent);width:100%}
+:focus-visible{outline:3px solid #5488ff;outline-offset:4px}
+.card{background:var(--card);border-radius:22px;padding:24px;border:1px solid var(--edge)}
+.controls{flex-wrap:wrap;justify-content:flex-start;gap:10px}
+.over{font:650 12px/1.5 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.pill{border:1px solid var(--edge);padding:7px 12px;border-radius:999px;font-size:13px;font-weight:550}
+small{font-size:13px}
+main,article{animation:enter .38s ease-out both}
+@keyframes enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+@media(max-width:720px){header{padding:16px 0}.brand{font-size:18px}.over{font-size:10px}main{padding:24px 0}.card{padding:18px}.row,footer{flex-wrap:wrap}.pill{font-size:12px}header .pill{padding:5px 8px}button,select{font-size:14px;padding:11px 14px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+:root{--ink:#f1eeff;--bg:#100f1d;--card:#201e33;--muted:#c0bbd3;--accent:#c6b3ff;--on:#21103f;--edge:#403952;color-scheme:dark}
+body{background:radial-gradient(ellipse 55% 53% at 50% 27%,#342453,transparent),#100f1d}
+.stage{text-align:center;max-width:760px;margin:auto}
+.orb{height:196px;position:relative;display:grid;place-items:center;isolation:isolate;margin:10px auto 30px}
+.orb:before,.orb:after,.orb i{grid-area:1/1;content:'';width:162px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 24%,#dafcff,#7997ff 21%,#8349fe 38%,#481184 64%,#d880ff 83%);box-shadow:inset -8px 10px 18px #db9fff9a,0 0 66px #8463f45e}
+.orb i{background:none;box-shadow:none;border:1px solid #c6b3ff66;border-radius:45% 55% 32% 68%;transform:rotate(var(--a)) scale(1.15)}
+.orb:after{width:135px;opacity:.35;mix-blend-mode:screen;animation:orbit 7s infinite linear}
+.listening .orb i{animation:pulse 1.4s infinite alternate}
+@keyframes orbit{to{transform:rotate(360deg)}}
+@keyframes pulse{to{transform:rotate(var(--a)) scale(1.37)}}
+h1{font-size:clamp(28px,4vw,52px);margin:15px 0;overflow-wrap:anywhere}
+form.card{margin:28px auto 18px;padding:10px}
+form input#prompt{flex:1;border:0;background:transparent;font-size:16px;padding:12px 6px}
+.controls{justify-content:center}
+.chips button{font-size:13px;border-radius:40px;background:transparent}
+.options{font-size:14px;margin:22px 0;color:var(--muted)}
+#clear{background:transparent;border:0;font-size:14px;text-decoration:underline}
+@media(max-width:530px){form input#prompt{order:-1;flex-basis:100%}form button{flex:1}.orb{transform:scale(.85);margin:0 auto 16px}}
+

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shifra · Voice & text</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5A3 3 0 0 1 15 5V11A3 3 0 0 1 9 11ZM5 10V11A7 7 0 0 0 19 11V10M12 18V22"/></svg>Shifra</div><span class="pill">Voice & text</span></header>
+<main>
+<div class="stage"><div class="orb" aria-hidden="true"></div>
+<div class="over" id="state">Ready for a command</div>
+<h1 id="reply" aria-live="polite">How can I help?</h1>
+<p id="tip">Try the time, today’s date, a calculation or a note.</p>
+<form class="card controls"><button id="mic" type="button">Speak</button>
+<input id="prompt" aria-label="Command" placeholder="Try “note Charge the camera”" maxlength="180" autocomplete="off" required>
+<button class="hot">Send ↗</button></form>
+<div class="controls chips"><button>Time now</button><button>Today’s date</button><button>18 × 24</button><button>Show notes</button></div>
+<div class="controls options"><label><input type="checkbox" id="talk"> Read replies aloud</label><button id="clear">Clear notes</button></div>
+<small class="dim">Notes stay on this device. Voice recognition may use your browser’s speech service.</small></div>
+</main>
+<footer><a href="https://github.com/groot736/Shifra-2.O">Source code ↗</a><a href="https://groot736.github.io/groot736/">All projects ↗</a></footer>
+<script type="module" src="./app.js"></script>
+</body></html>
